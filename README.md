@@ -97,11 +97,10 @@ process-variables-monitor/
 ├── .gitignore
 ├── docs/
 │   └── images/                  # Zrzuty ekranu i schemat bazy danych
-│       ├── zdjecie1.png
-│       ├── zdjecie1uzupelnienie.png
-│       ├── zdjecie2stanowisko.png
-│       ├── zdjecie3synchronizacja.png
-│       └── zdjecie4sqlite.png
+│       ├── dashboardMonitor.png
+│       ├── databaseScheme.png
+│       ├── processMonitor.png
+│       └── syncMonitor.png
 ├── public/
 │   ├── css/style.css            # Styl interfejsu (ciemny motyw)
 │   ├── js/dashboard.js          # Obsługa wykresu Chart.js, kafelków i historii
@@ -131,7 +130,7 @@ Domyślna ścieżka bazy SQLite to `data/process.sqlite`; katalog i baza są two
 
 <div align="center">
 
-![Schemat bazy SQLite](docs/images/zdjecie4sqlite.png)
+![Schemat bazy SQLite](docs/images/databaseScheme.png)
 
 </div>
 
@@ -194,7 +193,7 @@ Domyślna ścieżka bazy SQLite to `data/process.sqlite`; katalog i baza są two
 
 1. **Brak autoryzacji i blokady stanowisk:** Obecnie każdy, kto otworzy adres `/stacja/SIM-ST01`, może ręcznie wysłać pomiar w imieniu tego stanowiska równolegle z automatem. W środowisku produkcyjnym wymagana byłaby autoryzacja tokenem lub powiązanie sesji z konkretnym urządzeniem.
 2. **Oś X wykresu oparta na zdarzeniach:** Wykres pokazuje kolejne zarejestrowane zmiany zamiast ciągłej, równomiernej osi czasu - gdy jedno stanowisko aktualizuje tylko ciśnienie, pozostałe dwie serie utrzymują w tym punkcie swoją ostatnią znaną wartość.
-3. **Brak paginacji historii zmian:** Przy kilkudziesięciu tysiącach rekordów w tabeli `change_history` ładowanie całej historii naraz obciążyłoby przeglądarkę - konieczne byłoby dodanie limitowania zapytań SQL oraz stronicowania po stronie API.
+3. **Brak paginacji historii zmian:** API i dashboard udostępniają tylko 50 najnowszych wpisów z tabeli `change_history`. Starsze rekordy pozostają w bazie, ale nie można ich przeglądać z poziomu aplikacji bez dodania stronicowania.
 
 ---
 
