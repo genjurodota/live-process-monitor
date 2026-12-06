@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Procesowy | Process Monitor</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-title-group">
+    <span class="system-tag">Process Monitor</span>
+    <h1>Dashboard Procesowy</h1>
+  </div>
+  <div class="topbar-meta">
+    <span id="active-clients" class="badge">Aktywne sesje: --</span>
+    <span id="connection-badge" class="badge badge--offline">
+        <span class="status-dot"></span>
+        <span id="connection-text">Łączenie...</span>
+      </span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-header">
+    <h2>Aktualny stan procesu</h2>
+    <div class="quick-stations">
+      <span>Otwórz symulator stanowiska:</span>
+      <a href="/stacja/ST-01" target="_blank" rel="noopener" class="nav-link">ST-01</a>
+      <a href="/stacja/ST-02" target="_blank" rel="noopener" class="nav-link">ST-02</a>
+      <a href="/stacja/ST-03" target="_blank" rel="noopener" class="nav-link">ST-03</a>
+    </div>
+  </div>
+
+  <section id="kpi-cards" class="cards-grid" aria-live="polite">
+    <article class="panel-card">
+      <p class="empty-state">Ładowanie kafelków...</p>
+    </article>
+  </section>
+
+  <section class="chart-section">
+    <div class="section-header">
+      <h2>Przebieg zmian zmiennych w czasie (na żywo)</h2>
+      <span class="var-range">Ostatnie 25 punktów pomiarowych</span>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="process-chart"></canvas>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <div class="section-header">
+      <h2>Dziennik historii zmian</h2>
+      <span id="history-counter" class="var-range">Liczba wpisów: 0</span>
+    </div>
+    <div class="table-scroll">
+      <table class="history-table">
+        <thead>
+        <tr>
+          <th>Data i godzina</th>
+          <th>Zmienna</th>
+          <th>Poprzednia wartość</th>
+          <th>Nowa wartość</th>
+          <th>Zmiana</th>
+          <th>Stanowisko</th>
+        </tr>
+        </thead>
+        <tbody id="history-tbody">
+        <tr>
+          <td colspan="6" class="empty-state">Brak zarejestrowanych zmian w bazie danych.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

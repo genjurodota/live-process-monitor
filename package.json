@@ -1,0 +1,23 @@
+{
+  "name": "process-variables-monitor",
+  "version": "1.0.0",
+  "description": "System monitorowania i akwizycji danych procesowych czasu rzeczywistego (Express + Socket.io + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/integration.test.js",
+    "simulate": "node scripts/simulate.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

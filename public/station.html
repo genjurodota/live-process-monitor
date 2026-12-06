@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Operatorski Stanowiska</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-title-group">
+    <span class="system-tag">Monitor Procesu</span>
+    <h1>Panel Operatorski</h1>
+  </div>
+  <div class="topbar-meta">
+    <span id="station-badge" class="badge station-badge">STANOWISKO: ---</span>
+    <span id="connection-badge" class="badge badge--offline">
+        <span class="status-dot"></span>
+        <span id="connection-text">Łączenie...</span>
+      </span>
+    <a href="/dashboard" class="nav-link">Otwórz Dashboard</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-header">
+    <h2>Parametry procesu na żywo (edycja i podgląd)</h2>
+    <span id="active-clients" class="var-range">Aktywne sesje: --</span>
+  </div>
+
+  <section id="station-cards" class="cards-grid" aria-live="polite">
+    <article class="panel-card">
+      <p class="empty-state">Ładowanie danych z serwera...</p>
+    </article>
+  </section>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/station.js"></script>
+</body>
+</html>
