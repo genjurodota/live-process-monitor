@@ -10,21 +10,33 @@ Aplikacja webowa symulująca zbieranie, walidację oraz podgląd na żywo trzech
 
 Prezentuje aktualne wartości wszystkich trzech zmiennych, dwuosiowy wykres liniowy aktualizowany na żywo oraz historię ostatnich zmian.
 
+<div align="center">
+
 ![Panel nadzorczy Dashboard](docs/images/zdjecie1.png)
 
 ![Dziennik historii zmian na Dashboardzie](docs/images/zdjecie1uzupelnienie.png)
+
+</div>
 
 ### Widok stanowiska operatorskiego (`/stacja/:nrstacji`)
 
 Każda zmienna posiada niezależny formularz z walidacją zakresu oraz informacją zwrotną po zapisie w bazie danych.
 
+<div align="center">
+
 ![Panel operatorski stanowiska ST-01](docs/images/zdjecie2stanowisko.png)
+
+</div>
 
 ### Synchronizacja w czasie rzeczywistym
 
 Zmiana zatwierdzona na jednym stanowisku natychmiast aktualizuje wartości na pozostałych otwartych kartach oraz na wykresie głównym bez przeładowania strony.
 
+<div align="center">
+
 ![Synchronizacja danych między stanowiskiem a dashboardem](docs/images/zdjecie3synchronizacja.png)
+
+</div>
 
 ---
 
@@ -119,7 +131,11 @@ Domyślna ścieżka bazy SQLite to `data/process.sqlite`; katalog i baza są two
 
 ### Schemat bazy SQLite
 
+<div align="center">
+
 ![Schemat bazy SQLite](docs/images/zdjecie4sqlite.png)
+
+</div>
 
 * **`current_state`** - przechowuje aktualny stan 3 zmiennych (wypełniana wartościami startowymi przez `INSERT OR IGNORE`), dzięki czemu pobranie aktualnego stanu przy wejściu nowego klienta to odczyt zawsze 3 rekordów. Kolumny: `variable_key`, `display_name`, `unit`, `current_value`, `updated_at`, `updated_by_station`.
 * **`change_history`** - dziennik wszystkich zmian. Kolumny: `id`, `variable_key`, `previous_value`, `new_value`, `station_id`, `changed_at`; `variable_key` jest kluczem obcym do `current_state`. W wynikach odczytu historii `display_name` i `unit` są dołączane z `current_state`.
