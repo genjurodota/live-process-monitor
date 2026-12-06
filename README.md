@@ -12,9 +12,7 @@ Prezentuje aktualne wartości wszystkich trzech zmiennych, dwuosiowy wykres lini
 
 <div align="center">
 
-![Panel nadzorczy Dashboard](docs/images/zdjecie1.png)
-
-![Dziennik historii zmian na Dashboardzie](docs/images/zdjecie1uzupelnienie.png)
+![Panel nadzorczy Dashboard](docs/images/dashboardMonitor.png)
 
 </div>
 
@@ -24,7 +22,7 @@ Każda zmienna posiada niezależny formularz z walidacją zakresu oraz informacj
 
 <div align="center">
 
-![Panel operatorski stanowiska ST-01](docs/images/zdjecie2stanowisko.png)
+![Panel operatorski stanowiska ST-01](docs/images/processMonitor.png)
 
 </div>
 
@@ -34,7 +32,7 @@ Zmiana zatwierdzona na jednym stanowisku natychmiast aktualizuje wartości na po
 
 <div align="center">
 
-![Synchronizacja danych między stanowiskiem a dashboardem](docs/images/zdjecie3synchronizacja.png)
+![Synchronizacja danych między stanowiskiem a dashboardem](docs/images/syncMonitor.png)
 
 </div>
 
